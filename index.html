@@ -76,7 +76,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .sp-av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgb(var(--ink) / .06);color:var(--accent)}
 .sp-av svg{width:14px;height:14px}
 .sp-cta{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 32px;border-radius:999px;font-size:16px;font-weight:500;color:#fff;text-decoration:none;background:linear-gradient(180deg,#5AA2FF,var(--accent));box-shadow:inset 0 1px 0 rgb(255 255 255 / .35),0 1px 2px rgb(37 99 235 / .3),0 8px 24px -8px rgb(37 99 235 / .55);transition:transform .2s,box-shadow .2s}
+.sp-cta{gap:12px;border:0;cursor:pointer;font-family:inherit;white-space:nowrap}
+.sp-cta .sp-em{font-weight:400;opacity:.78;padding-left:12px;border-left:1px solid rgb(255 255 255 / .35)}
+.sp-cta.copied .sp-em{opacity:1}
+.sp-tag.t-cta.ok{color:#15803D;box-shadow:0 0 0 1px rgb(21 128 61 / .35),0 0 0 4px var(--bg),0 0 0 5px rgb(21 128 61 / .2)}
+.sp-tag.t-cta.ok::before{content:"✓";font-family:var(--sans)}
 .sp-cta:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgb(255 255 255 / .35),0 2px 4px rgb(37 99 235 / .3),0 14px 30px -10px rgb(37 99 235 / .6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sp-ann{position:absolute;inset:0;pointer-events:none}
 .sp-ann>*{position:absolute;opacity:0;transition:opacity .5s ease}
 .spec.ready .sp-ann>*{opacity:1}
@@ -343,7 +349,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 @media (max-width:1023px){
   .spec{padding-top:72px;margin-top:-16px}
   .sp-h{font-size:clamp(34px,9.4vw,52px)}
-  .sp-cta{height:46px;padding:0 28px;font-size:15px}
+  .sp-cta{height:auto;min-height:46px;padding:9px 28px;font-size:15px;flex-direction:column;gap:2px;line-height:1.3}
+  .sp-cta .sp-em{border-left:0;padding-left:0;font-size:13px}
   .sp-pill{font-size:14px}
   .side,.theme{display:none}
   .mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 16px;border-bottom:1px solid rgb(var(--ink) / .08);position:sticky;top:0;z-index:30;background:var(--bg)}
@@ -615,12 +622,25 @@ function specHero() {
     </h1>
     <div class="sp-foot">
       <p class="sp-pill"><span class="sp-av" aria-hidden="true"><svg viewBox="0 0 32 32"><polygon points="16,2 28.1,9 28.1,23 16,30 3.9,23 3.9,9" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>${I.pill}</p>
-      <a class="sp-cta" href="mailto:${SITE.email}">${I.cta}</a>
+      <button type="button" class="sp-cta" data-email="${SITE.email}" aria-label="${I.cta}: copy ${SITE.email}"><span>${I.cta}</span><span class="sp-em">${SITE.email}</span></button>
     </div>
     <div class="sp-ann" aria-hidden="true"></div>
+    <p class="sr" id="sp-live" aria-live="polite"></p>
   </div>`;
 }
 /* place the spec annotations on the real text positions */
+let spCopied = false, spTimer;
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".sp-cta"); if (!b) return;
+  const em = b.dataset.email;
+  try { await navigator.clipboard.writeText(em); }
+  catch { const ta = document.createElement("textarea"); ta.value = em; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch {} ta.remove(); }
+  spCopied = true; b.classList.add("copied"); layoutSpec();
+  const emEl = b.querySelector(".sp-em"); if (innerWidth < 560) emEl.textContent = "✓ Email copied";
+  const live = document.getElementById("sp-live"); if (live) live.textContent = "Email copied";
+  clearTimeout(spTimer);
+  spTimer = setTimeout(() => { spCopied = false; b.classList.remove("copied"); emEl.textContent = em; layoutSpec(); if (live) live.textContent = ""; }, 2400);
+});
 function layoutSpec() {
   const sp = document.getElementById("spec"); if (!sp) return;
   const ann = sp.querySelector(".sp-ann"), R = sp.getBoundingClientRect();
@@ -631,6 +651,7 @@ function layoutSpec() {
   /* baseline of line 1: a zero-height inline box sits on it */
   const probe = document.createElement("i"); probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
   l1.appendChild(probe); const base = probe.getBoundingClientRect().top - R.top; probe.remove();
+  const I = SITE.intro;
   const L1 = r(l1), xTop = base - fs * 0.546, L3 = r(l3), S = r(sel);
   const narrow = R.width < 560;
   const tag = (txt, x, y, cls = "") => `<span class="sp-tag ${cls}" style="left:${x}px;top:${y}px">${txt}</span>`;
@@ -656,7 +677,7 @@ function layoutSpec() {
   const gap = cta.y - pill.b;
   h += `<span class="sp-gap" style="left:${pill.x + 80}px;top:${pill.b}px;height:${gap}px"></span><span class="sp-gl" style="left:${pill.x + 136}px;top:${pill.b + gap / 2 - 9}px">${Math.round(gap)} px</span>`;
   /* call-to-action bracket */
-  if (!narrow) h += `<span class="sp-br" style="left:${cta.r}px;top:${cta.y}px;height:${cta.h}px"></span><span class="sp-hc" style="left:${cta.r + 30}px;top:${cta.y + cta.h / 2}px;width:40px"></span><span class="sp-dot" style="left:${cta.r + 70}px;top:${cta.y + cta.h / 2}px"></span>` + tag("Call to action", cta.r + 84, cta.y + cta.h / 2 - 18);
+  if (!narrow) h += `<span class="sp-br" style="left:${cta.r}px;top:${cta.y}px;height:${cta.h}px"></span><span class="sp-hc" style="left:${cta.r + 30}px;top:${cta.y + cta.h / 2}px;width:40px"></span><span class="sp-dot" style="left:${cta.r + 70}px;top:${cta.y + cta.h / 2}px"></span>` + tag(spCopied ? "Email copied" : I.cta, cta.r + 84, cta.y + cta.h / 2 - 18, "t-cta" + (spCopied ? " ok" : ""));
   ann.innerHTML = h;
   sp.classList.add("ready");
 }
