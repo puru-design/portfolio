@@ -10,7 +10,7 @@
 <meta name="description" content="Purushotham is an AI-enabled product builder with 8+ years of taking products from idea to launch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
 <style>
 /* ================= TOKENS ================= */
 :root{
@@ -64,6 +64,37 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 
 /* ---------- home ---------- */
 .hero{margin:0;font-family:var(--sans);font-weight:500;font-size:clamp(36px,3.6vw,52px);line-height:1.15;letter-spacing:-.035em;color:rgb(var(--ink))}
+.spec{position:relative;padding-top:104px;margin-top:-104px;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--guide:#67D7F0;--line:rgb(var(--ink) / .12)}
+.sp-h{margin:0;font-weight:500;letter-spacing:-.045em;line-height:1.04;font-size:clamp(46px,6.2vw,88px);color:rgb(var(--ink))}
+.sp-l{display:block;width:max-content;max-width:100%}
+.sp-l1{color:rgb(var(--ink))}
+.sp-l2{color:rgb(var(--ink) / .82)}
+.sp-l3{font-family:"Libre Baskerville",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.03em;font-size:.94em;line-height:1.18;color:rgb(var(--ink) / .82)}
+.sp-sel{position:relative;z-index:1}
+.sp-foot{display:flex;flex-direction:column;align-items:flex-start;gap:32px;margin-top:48px}
+.sp-pill{display:inline-flex;align-items:center;gap:10px;margin:0;padding:8px 18px 8px 8px;border-radius:999px;background:rgb(var(--panel));box-shadow:0 0 0 1px var(--line),0 0 0 5px rgb(var(--ink) / .03);font-size:17px;color:rgb(var(--ink) / .75)}
+.sp-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgb(var(--ink) / .06);color:var(--accent)}
+.sp-av svg{width:16px;height:16px}
+.sp-cta{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 48px;border-radius:999px;font-size:18px;font-weight:500;color:#fff;text-decoration:none;background:linear-gradient(180deg,#5AA2FF,var(--accent));box-shadow:inset 0 1px 0 rgb(255 255 255 / .35),0 1px 2px rgb(37 99 235 / .3),0 8px 24px -8px rgb(37 99 235 / .55);transition:transform .2s,box-shadow .2s}
+.sp-cta:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgb(255 255 255 / .35),0 2px 4px rgb(37 99 235 / .3),0 14px 30px -10px rgb(37 99 235 / .6)}
+.sp-ann{position:absolute;inset:0;pointer-events:none}
+.sp-ann>*{position:absolute;opacity:0;transition:opacity .5s ease}
+.spec.ready .sp-ann>*{opacity:1}
+.sp-tag{font:13px/1 var(--mono);letter-spacing:.02em;color:rgb(var(--ink) / .6);white-space:nowrap;padding:9px 12px;border-radius:10px;background:rgb(var(--panel));box-shadow:0 0 0 1px var(--line),0 0 0 4px var(--bg),0 0 0 5px var(--line);display:inline-flex;align-items:center;gap:10px}
+.sp-tag.t-dim{transform:translateX(-50%)}
+.sp-tag .sw{width:18px;height:18px;border-radius:5px;background:var(--accent);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08)}
+.sp-vc{width:0;border-left:1px dashed rgb(var(--ink) / .22)}
+.sp-hc{height:0;border-top:1px dashed rgb(var(--ink) / .22)}
+.sp-dot{width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1.5px rgb(var(--ink) / .2)}
+.sp-guide{height:2px;margin-top:-1px;background:var(--guide);opacity:.9}
+.sp-box{border:1.5px solid var(--accent);background:rgb(37 99 235 / .06);z-index:0}
+.sp-box b{position:absolute;width:8px;height:8px;background:var(--bg);border:1.5px solid var(--accent)}
+.sp-box b:nth-child(1){left:-5px;top:-5px}.sp-box b:nth-child(2){right:-5px;top:-5px}.sp-box b:nth-child(3){left:-5px;bottom:-5px}.sp-box b:nth-child(4){right:-5px;bottom:-5px}
+.sp-gap{width:62px;background:rgb(236 72 153 / .1);border-left:1px solid #EC4899;border-right:1px solid #EC4899}
+.sp-gl{font:15px/1 var(--mono);color:#EC4899}
+.sp-br{width:30px;border:1px dashed rgb(var(--ink) / .22);border-left:0}
+.spec.ready .sp-ann>.sp-box{transition-delay:.15s}.spec.ready .sp-ann>.sp-tag{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){.sp-ann>*{transition:none}}
 .facts{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:16px;row-gap:24px;padding:40px 0 56px}
 .facts .f{display:flex;flex-direction:column;gap:4px}
 .facts .f1{grid-column:span 4}
@@ -310,6 +341,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 
 /* ================= RESPONSIVE ================= */
 @media (max-width:1023px){
+  .spec{padding-top:72px;margin-top:-16px}
+  .sp-h{font-size:clamp(40px,10.5vw,64px)}
+  .sp-cta{height:52px;padding:0 36px;font-size:16px}
+  .sp-pill{font-size:15px}
   .side,.theme{display:none}
   .mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 16px;border-bottom:1px solid rgb(var(--ink) / .08);position:sticky;top:0;z-index:30;background:var(--bg)}
   .mtop nav{display:flex;gap:20px}
@@ -383,7 +418,8 @@ const SITE = {
   location: "Hyderabad",
   timezone: "Asia/Kolkata",
   tzLabel: "IST",
-  headline: "Purushotham is a product builder who designs with AI, not around it.",
+  /* Home header, drawn like a design spec. lines: three lines of the headline; select: the word in line 2 that gets the selection box. */
+  intro: { lines: ["Purushotham", "Product Designer", "building with AI"], select: "Designer", pill: "8+ years designing products", cta: "Get in touch" },
   facts: [
     { k: "Currently", v: "Lead Product Designer at Keka, Hyderabad.<br>Scaling HCM &amp; PSA at Keka." },
     { k: "Open to", v: "Full-time roles · Hyderabad, Bengaluru or remote" }
@@ -568,9 +604,67 @@ function chrome(view, p) {
 const footer = () => `<footer class="foot"><a href="mailto:${SITE.email}">Email</a><span class="sp"></span><span>© ${new Date().getFullYear()} ${SITE.name}</span><span>${SITE.location} <span id="clock"></span></span></footer>`;
 
 /* ---------- views ---------- */
+function specHero() {
+  const I = SITE.intro, [a, b, c] = I.lines;
+  const l2 = b.replace(I.select, `<span class="sp-sel">${I.select}</span>`);
+  return `<div class="spec" id="spec">
+    <h1 class="sp-h" aria-label="${a}, ${b}, ${c}">
+      <span class="sp-l sp-l1" aria-hidden="true">${a}</span>
+      <span class="sp-l sp-l2" aria-hidden="true">${l2}</span>
+      <span class="sp-l sp-l3" aria-hidden="true">${c}</span>
+    </h1>
+    <div class="sp-foot">
+      <p class="sp-pill"><span class="sp-av" aria-hidden="true"><svg viewBox="0 0 32 32"><polygon points="16,2 28.1,9 28.1,23 16,30 3.9,23 3.9,9" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>${I.pill}</p>
+      <a class="sp-cta" href="mailto:${SITE.email}">${I.cta}</a>
+    </div>
+    <div class="sp-ann" aria-hidden="true"></div>
+  </div>`;
+}
+/* place the spec annotations on the real text positions */
+function layoutSpec() {
+  const sp = document.getElementById("spec"); if (!sp) return;
+  const ann = sp.querySelector(".sp-ann"), R = sp.getBoundingClientRect();
+  const r = el => { const b = el.getBoundingClientRect(); return { x: b.left - R.left, y: b.top - R.top, w: b.width, h: b.height, r: b.right - R.left, b: b.bottom - R.top }; };
+  const l1 = sp.querySelector(".sp-l1"), l3 = sp.querySelector(".sp-l3"), sel = sp.querySelector(".sp-sel");
+  const pill = r(sp.querySelector(".sp-pill")), cta = r(sp.querySelector(".sp-cta"));
+  const fs = parseFloat(getComputedStyle(l1).fontSize);
+  /* baseline of line 1: a zero-height inline box sits on it */
+  const probe = document.createElement("i"); probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+  l1.appendChild(probe); const base = probe.getBoundingClientRect().top - R.top; probe.remove();
+  const L1 = r(l1), xTop = base - fs * 0.546, L3 = r(l3), S = r(sel);
+  const narrow = R.width < 560;
+  const tag = (txt, x, y, cls = "") => `<span class="sp-tag ${cls}" style="left:${x}px;top:${y}px">${txt}</span>`;
+  const vline = (x, y1, y2) => `<span class="sp-vc" style="left:${x}px;top:${y1}px;height:${y2 - y1}px"></span><span class="sp-dot" style="left:${x}px;top:${y2}px"></span>`;
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim().toUpperCase();
+  let h = "";
+  /* guides: x-height and baseline of line 1 */
+  const gx = L1.x - 16, gw = L1.w + 32;
+  h += `<span class="sp-guide" style="left:${gx}px;top:${xTop}px;width:${gw}px"></span><span class="sp-guide" style="left:${gx}px;top:${base}px;width:${gw}px"></span>`;
+  /* colour chip above the start of line 1 */
+  h += tag(`<i class="sw"></i>${accent}`, L1.x - 8, L1.y - 64, "t-sw") + vline(L1.x + 40, L1.y - 30, L1.y - 6);
+  /* x-height label above the end of line 1 */
+  const hline = (x1, x2, y) => `<span class="sp-hc" style="left:${x1}px;top:${y}px;width:${x2 - x1}px"></span><span class="sp-dot" style="left:${x1}px;top:${y}px"></span>`;
+  if (!narrow) h += hline(gx + gw + 8, gx + gw + 40, xTop) + tag("x-height", gx + gw + 40, xTop - 18);
+  /* selection box with live size */
+  const pad = 4, bx = S.x - pad, by = S.y + S.h * .08, bw = S.w + pad * 2, bh = S.h * .84;
+  h += `<span class="sp-box" style="left:${bx}px;top:${by}px;width:${bw}px;height:${bh}px"><b></b><b></b><b></b><b></b></span>`;
+  if (!narrow) h += hline(bx + bw + 12, bx + bw + 44, by + bh / 2) + tag(`${Math.round(bw)} × ${Math.round(bh)}`, bx + bw + 44, by + bh / 2 - 18);
+  /* font label beside line 3, only where it fits */
+  const fx = L3.r + 28;
+  if (!narrow && fx + 250 < R.width + 40) h += `<span class="sp-hc" style="left:${L3.r + 8}px;top:${L3.y + L3.h * .55}px;width:${fx - L3.r - 8}px"></span><span class="sp-dot" style="left:${L3.r + 8}px;top:${L3.y + L3.h * .55}px"></span>` + tag("font-libre-baskerville", fx, L3.y + L3.h * .55 - 18);
+  /* 32px spacing between pill and button */
+  const gap = cta.y - pill.b;
+  h += `<span class="sp-gap" style="left:${pill.x + 96}px;top:${pill.b}px;height:${gap}px"></span><span class="sp-gl" style="left:${pill.x + 160}px;top:${pill.b + gap / 2 - 9}px">${Math.round(gap)} px</span>`;
+  /* call-to-action bracket */
+  if (!narrow) h += `<span class="sp-br" style="left:${cta.r}px;top:${cta.y}px;height:${cta.h}px"></span><span class="sp-hc" style="left:${cta.r + 30}px;top:${cta.y + cta.h / 2}px;width:40px"></span><span class="sp-dot" style="left:${cta.r + 70}px;top:${cta.y + cta.h / 2}px"></span>` + tag("Call to action", cta.r + 84, cta.y + cta.h / 2 - 18);
+  ann.innerHTML = h;
+  sp.classList.add("ready");
+}
+addEventListener("resize", () => layoutSpec());
+if (document.fonts) document.fonts.ready.then(() => layoutSpec());
 function viewWork() {
   return `<div class="fade">
-    <h1 class="hero">${SITE.headline}</h1>
+    ${specHero()}
     <div class="facts">${SITE.facts.map((f, i) => `<div class="f f${i + 1}"><p class="i55">${f.k}</p><p class="v">${f.v}</p></div>`).join("")}</div>
     <section class="work" aria-label="Work">${PROJECTS.map(card).join("")}</section>
   </div>${footer()}`;
@@ -757,6 +851,7 @@ function show(view, html, title, p) {
   if (current !== location.hash) scrollTo(0, 0);
   current = location.hash;
   tick();
+  layoutSpec();
   main.querySelectorAll("video[autoplay]").forEach(v => { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); });
   if (view === "case") trackSections();
 }
