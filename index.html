@@ -423,7 +423,7 @@ const SITE = {
   timezone: "Asia/Kolkata",
   tzLabel: "IST",
   /* Home header, drawn like a design spec. lines: three lines of the headline; select: the word in line 2 that gets the selection box. */
-  intro: { lines: ["Purushotham", "Product Designer", "building with AI"], select: "Designer", pill: "8+ years designing products", cta: "Get in touch" },
+  intro: { lines: ["Purushotham,", "AI enabled", "product builder."], select: "enabled", pill: "8+ years designing products", cta: "Get in touch" },
   facts: [
     { k: "Currently", v: "Lead Product Designer at Keka, Hyderabad.<br>Scaling HCM &amp; PSA at Keka." },
     { k: "Open to", v: "Full-time roles · Hyderabad, Bengaluru or remote" }
@@ -612,7 +612,7 @@ function specHero() {
   const I = SITE.intro, [a, b, c] = I.lines;
   const l2 = b.replace(I.select, `<span class="sp-sel">${I.select}</span>`);
   return `<div class="spec" id="spec">
-    <h1 class="sp-h" aria-label="${a}, ${b}, ${c}">
+    <h1 class="sp-h" aria-label="${a} ${b} ${c}">
       <span class="sp-l sp-l1" aria-hidden="true">${a}</span>
       <span class="sp-l sp-l2" aria-hidden="true">${l2}</span>
       <span class="sp-l sp-l3" aria-hidden="true">${c}</span>
