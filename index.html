@@ -625,7 +625,7 @@ const card = p => `
   </a>`;
 
 /* ---------- chrome (sidebar + mobile bar) ---------- */
-const NAV = [["Work", "#/", "work"], ["Hobbies", "#/hobbies", "hobbies"], ["Career", "#/career", "career"], ["Resume", "#/resume", "resume"]];
+const NAV = [["Work", "#/", "work"], ["Hobbies", "#/hobbies", "hobbies"], ["Resume", "#/resume", "resume"]];
 function chrome(view, p) {
   if (view === "case") {
     const crumb = `<div class="crumb"><a href="#/">${BACK}Work</a><span class="i25">/</span><span class="cur">${p.title}</span></div>`;
@@ -971,7 +971,7 @@ function route() {
     return;
   }
   if (h.startsWith("#/hobbies")) return show("hobbies", viewHobbies(), `Hobbies — ${SITE.name}`);
-  if (h.startsWith("#/career") || h.startsWith("#/about")) return show("career", viewAbout(), `Career — ${SITE.name}`);
+  if (h.startsWith("#/career") || h.startsWith("#/about")) { location.replace("#/"); return; }
   if (h.startsWith("#/resume")) return show("resume", viewResume(), `Resume — ${SITE.name}`);
   show("work", viewWork(), `${SITE.name} — AI-Enabled Product Builder`);
 }
