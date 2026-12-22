@@ -507,21 +507,22 @@ const HOBBIES = {
     { t: "YouTube", url: "" }
   ],
   title: ["Life,", "outside product building."],
+  ratio: "4 / 5",   /* every card uses this shape; photos are cropped to fit */
   intro: "What I do, play, make or explore.",
-  /* Photos fill a 4-column, loosely staggered wall. Add as many as you like; ratio is the photo's shape (width / height). */
+  /* Photos fill a 4-column, loosely staggered wall of same-size cards. Add as many as you like. */
   items: [
-    { t: "[Hobby 1]", img: "", ratio: "3 / 4" },
-    { t: "[Hobby 2]", img: "", ratio: "1 / 1" },
-    { t: "[Hobby 3]", img: "", ratio: "4 / 5" },
-    { t: "[Hobby 4]", img: "", ratio: "3 / 2" },
-    { t: "[Hobby 5]", img: "", ratio: "2 / 3" },
-    { t: "[Hobby 6]", img: "", ratio: "4 / 3" },
-    { t: "[Hobby 7]", img: "", ratio: "1 / 1" },
-    { t: "[Hobby 8]", img: "", ratio: "3 / 4" },
-    { t: "[Hobby 9]", img: "", ratio: "4 / 5" },
-    { t: "[Hobby 10]", img: "", ratio: "2 / 3" },
-    { t: "[Hobby 11]", img: "", ratio: "3 / 2" },
-    { t: "[Hobby 12]", img: "", ratio: "1 / 1" }
+    { t: "[Hobby 1]", img: "" },
+    { t: "[Hobby 2]", img: "" },
+    { t: "[Hobby 3]", img: "" },
+    { t: "[Hobby 4]", img: "" },
+    { t: "[Hobby 5]", img: "" },
+    { t: "[Hobby 6]", img: "" },
+    { t: "[Hobby 7]", img: "" },
+    { t: "[Hobby 8]", img: "" },
+    { t: "[Hobby 9]", img: "" },
+    { t: "[Hobby 10]", img: "" },
+    { t: "[Hobby 11]", img: "" },
+    { t: "[Hobby 12]", img: "" }
   ]
 };
 
@@ -811,7 +812,7 @@ function viewHobbies() {
   const n = matchMedia("(max-width:640px)").matches ? 2 : 4;
   const cols = Array.from({ length: n }, () => []);
   HOBBIES.items.forEach((h, i) => cols[i % n].push(h));
-  const tile = h => `<figure class="hc"><div class="ph2" style="aspect-ratio:${h.ratio || "3 / 4"}">${h.img ? `<img src="${h.img}" alt="${h.t}" loading="lazy">` : "Photo"}</div><figcaption>${h.t}</figcaption></figure>`;
+  const tile = h => `<figure class="hc"><div class="ph2" style="aspect-ratio:${HOBBIES.ratio}">${h.img ? `<img src="${h.img}" alt="${h.t}" loading="lazy">` : "Photo"}</div><figcaption>${h.t}</figcaption></figure>`;
   return `<div class="fade">
     <h1 class="sp-h hob-h"><span class="sp-l sp-l1">${HOBBIES.title[0]}</span><span class="sp-l sp-l3">${HOBBIES.title[1]}</span></h1>
     <div class="lead hob-lead"><p>${HOBBIES.intro}</p></div>
