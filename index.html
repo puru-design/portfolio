@@ -133,6 +133,14 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .sp-br{width:30px;border:1px dashed rgb(var(--ink) / .22);border-left:0}
 .spec.ready .sp-ann>.sp-box{transition-delay:.15s}.spec.ready .sp-ann>.sp-tag{transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){.sp-ann>*{transition:none}}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;max-width:var(--read)}
+.rhead .lb{margin:0}
+.racts{display:flex;align-items:center;gap:20px}
+.rhead .rbtn{margin:0;height:40px;padding:0 18px;border-radius:999px;font-size:14px!important;font-weight:500;color:#fff!important;background:var(--accent);box-shadow:0 1px 2px rgb(37 99 235 / .3)}
+.rhead .rbtn:hover{text-decoration:none;filter:brightness(1.06)}
+.rlink{font-size:14px;color:rgb(var(--ink) / .6);text-decoration:none}.rlink:hover{color:var(--accent)}
+.rpaper{display:block;max-width:var(--read);border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgb(var(--ink) / .08),0 2px 4px rgb(0 0 0 / .04),0 18px 40px -16px rgb(0 0 0 / .18)}
+.rpaper img{display:block;width:100%;height:auto}
 .facts{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:16px;row-gap:24px;padding:40px 0 56px}
 .facts .f{display:flex;flex-direction:column;gap:4px}
 .facts .f1{grid-column:span 4}
@@ -515,7 +523,7 @@ const HOBBIES = {
 
 /* Resume page. Put a PDF in the repo (e.g. "resume.pdf") and set its path here to show a download link. */
 const RESUME = {
-  pdf: "",
+  pdf: "media/resume/Purushotham_Resume.pdf", img: "media/resume/resume.webp", w: 1821, h: 3044,
   summary: "AI-enabled product builder with 8+ years of taking products from idea to launch — strategy, design and shipping. I design AI-powered HR products and use AI at every step of the work, teaming up closely with engineers to get things built.",
   skills: ["Product strategy", "Product & interaction design", "AI / LLM product features", "Human-in-the-loop design", "Rapid prototyping with AI tools", "Research & synthesis", "Design systems", "Working with engineering"]
 };
@@ -841,16 +849,8 @@ document.addEventListener("scroll", e => {
 })();
 function viewResume() {
   return `<div class="fade">
-    <div class="lead"><p>${RESUME.summary}</p>
-      ${RESUME.pdf ? `<a class="rbtn" href="${RESUME.pdf}" download>Download PDF ↓</a>` : `<p>Want a PDF copy? <a href="mailto:${SITE.email}?subject=${encodeURIComponent("Resume request")}">Email me</a> and I'll send it over.</p>`}</div>
-    <p class="blocktitle">Experience</p>
-    <div class="tl">${EXPERIENCE.map(e => `<p class="y${e.when === "Now" ? " now" : ""}">${e.when}</p><div class="w"><b>${e.org}</b><span>${e.role}</span></div>`).join("")}</div>
-    <p class="blocktitle">Skills</p>
-    <div class="skills">${RESUME.skills.map(x => `<span>${x}</span>`).join("")}</div>
-    <p class="blocktitle">Selected work</p>
-    <div class="sel">${PROJECTS.map(p => `<a href="#/work/${p.slug}"><span>${p.title}</span><span>${p.status}</span></a>`).join("")}</div>
-    <p class="blocktitle">Contact</p>
-    <div class="lead"><p><a href="mailto:${SITE.email}">${SITE.email}</a> · ${SITE.location}, open to Bengaluru or remote</p></div>
+    <div class="rhead"><p class="lb">Resume</p><div class="racts"><a class="rbtn" href="${RESUME.pdf}" download="Purushotham_Resume.pdf">Download PDF ↓</a><a class="rlink" href="${RESUME.pdf}" target="_blank" rel="noopener">Open in new tab ↗</a></div></div>
+    <a class="rpaper" href="${RESUME.pdf}" target="_blank" rel="noopener" aria-label="Open Purushotham's resume (PDF)"><img src="${RESUME.img}" alt="Purushotham's resume: Lead Product Designer, 8 years in B2B SaaS" width="${RESUME.w}" height="${RESUME.h}"></a>
   </div>${footer()}`;
 }
 function viewAbout() {
