@@ -140,6 +140,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .rhead .rbtn:hover{text-decoration:none;filter:brightness(1.06)}
 .rlink{font-size:14px;color:rgb(var(--ink) / .6);text-decoration:none}.rlink:hover{color:var(--accent)}
 .rpaper{display:block;max-width:var(--read);border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgb(var(--ink) / .08),0 2px 4px rgb(0 0 0 / .04),0 18px 40px -16px rgb(0 0 0 / .18)}
+.rpaper object{display:block;width:100%;height:100%;border:0}
 .rpaper img{display:block;width:100%;height:auto}
 .facts{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:16px;row-gap:24px;padding:40px 0 56px}
 .facts .f{display:flex;flex-direction:column;gap:4px}
@@ -850,7 +851,11 @@ document.addEventListener("scroll", e => {
 function viewResume() {
   return `<div class="fade">
     <div class="rhead"><p class="lb">Resume</p><div class="racts"><a class="rbtn" href="${RESUME.pdf}" download="Purushotham_Resume.pdf">Download PDF ↓</a><a class="rlink" href="${RESUME.pdf}" target="_blank" rel="noopener">Open in new tab ↗</a></div></div>
-    <a class="rpaper" href="${RESUME.pdf}" target="_blank" rel="noopener" aria-label="Open Purushotham's resume (PDF)"><img src="${RESUME.img}" alt="Purushotham's resume: Lead Product Designer, 8 years in B2B SaaS" width="${RESUME.w}" height="${RESUME.h}"></a>
+    <div class="rpaper" style="aspect-ratio:${RESUME.w} / ${RESUME.h}">
+      <object data="${RESUME.pdf}#view=FitH&navpanes=0" type="application/pdf" aria-label="Purushotham's resume (PDF)">
+        <a href="${RESUME.pdf}" target="_blank" rel="noopener"><img src="${RESUME.img}" alt="Purushotham's resume: Lead Product Designer, 8 years in B2B SaaS" width="${RESUME.w}" height="${RESUME.h}"></a>
+      </object>
+    </div>
   </div>${footer()}`;
 }
 function viewAbout() {
